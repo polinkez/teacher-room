@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f4f1">
+  <meta name="description" content="Калькулятор стоимости урока от «Учительской»: посчитайте стартовую ставку с учётом дохода, нагрузки и расходов.">
+  <title>Калькулятор стоимости урока — Учительская</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell" id="uch-calculator">
+    <header class="topbar">
+      <a class="brand" href="#main" aria-label="Учительская — к началу">
+        <img src="assets/logo.svg" alt="Учительская" width="93" height="48">
+      </a>
+    </header>
+
+    <main id="main">
+      <section class="view form-view" id="step-form" aria-labelledby="page-heading">
+
+        <div class="intro-card">
+          <div class="intro-copy">
+            <h1 id="page-heading" tabindex="-1">Калькулятор стоимости&nbsp;урока</h1>
+            <p>Посчитаем, какую стоимость занятия стоит рассмотреть, чтобы приблизиться к&nbsp;желаемому доходу</p>
+          </div>
+        </div>
+
+        <form class="calc-form" id="calc-form" novalidate>
+          <div class="form-fields">
+            <div class="field">
+              <label for="income">Сколько хотите получать в&nbsp;месяц?</label>
+              <div class="input-wrap">
+                <input id="income" name="income" inputmode="numeric" autocomplete="off" type="text" value="60 000" data-min="1" data-max="10000000" data-format="money" aria-describedby="income-help" required>
+                <span class="suffix" aria-hidden="true">₽</span>
+              </div>
+              <p class="field-help" id="income-help">После рабочих расходов, до&nbsp;налогов</p>
+            </div>
+
+            <div class="field">
+              <label for="weekly">Сколько уроков планируете в&nbsp;неделю?</label>
+              <div class="input-wrap">
+                <input id="weekly" name="weekly" inputmode="numeric" autocomplete="off" type="text" value="12" data-min="1" data-max="80" required>
+                <span class="suffix suffix-words" aria-hidden="true">уроков</span>
+              </div>
+            </div>
+
+            <fieldset class="field duration-field">
+              <legend>Длительность одного урока</legend>
+              <div class="duration-options" role="group" aria-label="Длительность занятия">
+                <button class="duration-option" type="button" data-duration="45" aria-pressed="false">45 мин</button>
+                <button class="duration-option is-active" type="button" data-duration="60" aria-pressed="true">60 мин</button>
+                <button class="duration-option" type="button" data-duration="90" aria-pressed="false">90 мин</button>
+              </div>
+            </fieldset>
+          </div>
+
+          <details class="optional" id="optional-params">
+            <summary><span>Дополнительные параметры</span><span class="plus" aria-hidden="true"></span></summary>
+            <div class="optional-fields">
+              <div class="field">
+                <label for="prep">Подготовка и&nbsp;проверка на&nbsp;урок</label>
+                <div class="input-wrap">
+                  <input id="prep" name="prep" inputmode="numeric" autocomplete="off" type="text" value="20" data-min="0" data-max="240">
+                  <span class="suffix suffix-words" aria-hidden="true">мин</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="expenses">Рабочие расходы в&nbsp;месяц</label>
+                <div class="input-wrap">
+                  <input id="expenses" name="expenses" inputmode="numeric" autocomplete="off" type="text" value="3 000" data-min="0" data-max="5000000" data-format="money">
+                  <span class="suffix" aria-hidden="true">₽</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="cancellations">Неоплаченные отмены за&nbsp;месяц</label>
+                <div class="input-wrap">
+                  <input id="cancellations" name="cancellations" inputmode="numeric" autocomplete="off" type="text" value="0" data-min="0" data-max="319">
+                  <span class="suffix suffix-words" aria-hidden="true">уроков</span>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+          <div class="form-actions">
+            <button type="submit" class="button primary">Рассчитать стоимость <span class="button-arrow" aria-hidden="true">↗</span></button>
+            <button type="button" class="text-button" id="reset-form">Сбросить</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="view result-view" id="step-results" aria-labelledby="results-heading" hidden>
+        <div class="result-intro">
+          <h1 id="results-heading" tabindex="-1">Вот что получилось</h1>
+          <p>Ваш ориентир стартовой стоимости занятия — по&nbsp;введённым параметрам</p>
+        </div>
+
+        <div class="result-stage">
+          <div class="result-card">
+            <div class="result-copy">
+              <p class="price-label">Ориентир стоимости&nbsp;одного занятия</p>
+              <p class="price"><output id="result-price">1 350</output><span>₽</span></p>
+              <div class="stat-list">
+                <div class="stat"><span>Проведённых и&nbsp;оплаченных уроков</span><strong id="result-lessons">48</strong></div>
+                <div class="stat"><span>Доход после рабочих расходов</span><strong id="result-net">61 800 ₽</strong></div>
+                <div class="stat"><span>За&nbsp;час работы с&nbsp;подготовкой</span><strong id="result-hourly">966 ₽</strong></div>
+              </div>
+            </div>
+          </div>
+          <div class="result-visual" aria-hidden="true">
+            <img class="result-art" src="assets/flower-wallet.png" alt="" width="909" height="1185" draggable="false">
+          </div>
+        </div>
+
+        <div class="result-footer">
+          <div class="result-buttons">
+            <button type="button" id="edit-values" class="button primary"><span class="button-arrow back-arrow" aria-hidden="true">←</span><span>Изменить данные</span></button>
+            <button type="button" id="copy-results" class="button outline"><span id="copy-text">Скопировать расчёт</span></button>
+          </div>
+          <p class="disclaimer">Расчёт ориентировочный, без налогов и&nbsp;рыночных поправок. <button id="open-formula" type="button" class="inline-button" aria-expanded="false" aria-controls="method-panel">Как считали?</button></p>
+          <div class="method-panel" id="method-panel" hidden>
+            <p>Учитываем 4 недели в&nbsp;месяце, неоплаченные отмены и&nbsp;рабочие расходы. Стоимость занятия округляем вверх до&nbsp;50 ₽. Подготовка влияет на&nbsp;показатель за&nbsp;час всей работы, но&nbsp;не&nbsp;на&nbsp;ставку при фиксированной месячной цели.</p>
+            <p id="formula-description"></p>
+          </div>
+        </div>
+        <p id="copy-status" role="status" aria-live="polite" class="visually-hidden"></p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
